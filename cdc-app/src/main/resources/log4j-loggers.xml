@@ -1,0 +1,65 @@
+<Loggers>
+    <!-- 根日志设置 -->
+    <Root level="debug">
+        <!--<AppenderRef ref="allFileAppender" level="all"/>-->
+        <AppenderRef ref="consoleAppender" level="info"/>
+        <AppenderRef ref="debugFileAppender" level="debug"/>
+        <AppenderRef ref="infoFileAppender" level="info"/>
+        <AppenderRef ref="warnFileAppender" level="warn"/>
+        <AppenderRef ref="errorFileAppender" level="error"/>
+        <AppenderRef ref="errorJsonAppender" level="error"/>
+    </Root>
+
+    <Logger name="springfox" level="INFO"/>
+    <!--spring日志-->
+    <Logger name="org.springframework" level="info"/>
+    <!--druid数据源日志-->
+    <Logger name="druid.sql.Statement" level="info"/>
+    <!-- mybatis日志 -->
+    <Logger name="com.mybatis" level="warn"/>
+    <Logger name="org.hibernate" level="warn"/>
+    <Logger name="com.zaxxer.hikari" level="info"/>
+    <Logger name="org.quartz" level="info"/>
+    <Logger name="org.dows" level="debug"/>
+
+    <!--抑制这条消息,控制开debug使用,不显示两条警告信息-->
+    <!--<logger name="io.netty.util" level="ERROR"/>-->
+</Loggers>
+        <!--<?xml version="1.0" encoding="UTF-8"?>-->
+        <!--&lt;!&ndash;All < Trace < Debug < Info < Warn < Error < Fatal < OFF&ndash;&gt;-->
+        <!--<loggers>-->
+        <!--    &lt;!&ndash;includeLocation 打印行号，如果这里不设置，就算%L 也不会打印行号&ndash;&gt;-->
+        <!--&lt;!&ndash;    <AsyncRoot level="INFO" includeLocation="true">-->
+        <!--        <AppenderRef ref="CONSOLE"/>-->
+        <!--    </AsyncRoot>&ndash;&gt;-->
+
+        <!--    <Root level="DEBUG" includeLocation="true">-->
+        <!--        <AppenderRef ref="CONSOLE"/>-->
+        <!--        <AppenderRef ref="FILE-INFO"/>-->
+        <!--        <AppenderRef ref="FILE-ERROR"/>-->
+        <!--    </Root>-->
+
+        <!--    <AsyncLogger name="org.dows" level="DEBUG" additivity="false" includeLocation="true">-->
+        <!--        <appender-ref ref="SKYWALKING"/>-->
+        <!--        <appender-ref ref="CONSOLE"/>-->
+        <!--        <appender-ref ref="FILE-INFO"/>-->
+        <!--    </AsyncLogger>-->
+        <!--    <AsyncLogger name="org.dows" level="ERROR" additivity="false" includeLocation="true">-->
+        <!--        <appender-ref ref="FILE-ERROR"/>-->
+        <!--    </AsyncLogger>-->
+        <!--    <AsyncLogger name="com.zaxxer.hikari.pool.ProxyStatement" level="INFO" additivity="false" includeLocation="true">-->
+        <!--        <appender-ref ref="SKYWALKING"/>-->
+        <!--        <appender-ref ref="CONSOLE"/>-->
+        <!--        <appender-ref ref="FILE-INFO"/>-->
+        <!--    </AsyncLogger>-->
+        <!--    <AsyncLogger name="org.springframework" level="INFO" additivity="false" includeLocation="true">-->
+        <!--        &lt;!&ndash;<appender-ref ref="SKYWALKING"/>&ndash;&gt;-->
+        <!--        <appender-ref ref="CONSOLE"/>-->
+        <!--        <appender-ref ref="FILE-INFO"/>-->
+        <!--    </AsyncLogger>-->
+        <!--    <AsyncLogger name="com.baomidou" level="DEBUG" includeLocation="true">-->
+        <!--        <appender-ref ref="SKYWALKING"/>-->
+        <!--        <appender-ref ref="CONSOLE"/>-->
+        <!--        <appender-ref ref="FILE-INFO"/>-->
+        <!--    </AsyncLogger>-->
+        <!--</loggers>-->

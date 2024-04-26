@@ -40,27 +40,31 @@ deploy-job:
   tags:
     - cicd
   script:
+    - set -e
     - echo "current branch is $CI_COMMIT_REF_NAME"
     - cfl=$(git log -m -1 --name-only --pretty="format:" HEAD)
     - cfs=$(echo $cfl | tr '\n' ' ')
     - ccm=$(echo $CI_COMMIT_MESSAGE | tr '\n' ' ')
     - echo "参数列表:'$GITLAB_USER_NAME' '$GITLAB_USER_EMAIL' '$MODULE_CODE' '$CI_COMMIT_REF_NAME' '$CI_COMMIT_SHA' '$ccm' '$cfs'"
-
     - echo "execute cmd :mvn clean deploy -Dmaven.test.skip=true to deploy shdy-task modules"
-    - mvn clean deploy -s /usr/share/maven/conf/settings-shdy.xml -U -Dmaven.test.skip=true
+    - |
+      set +e 
+      mvn clean deploy -s /usr/share/maven/conf/settings-shdy.xml -U -Dmaven.test.skip=true
+      DEPLOY_EXIT_CODE=$?
+      echo "Maven deploy exit code: $DEPLOY_EXIT_CODE"
 
-    - | 
-      if [ $? -eq 0 ]; then
-        echo "Maven deploy succeeded."
-        sh ./cicd/$ENV_NAME/ci_webhook.sh "$GITLAB_USER_NAME" "$GITLAB_USER_EMAIL" "$MODULE_CODE/$MODULE_NAME" "$CI_COMMIT_REF_NAME" "$CI_COMMIT_SHA" "$ccm" "$cfs" 0
-      else
+      if [ $DEPLOY_EXIT_CODE -ne 0 ]; then
         echo "Maven deploy failed."
         sh ./cicd/$ENV_NAME/ci_webhook.sh "$GITLAB_USER_NAME" "$GITLAB_USER_EMAIL" "$MODULE_CODE/$MODULE_NAME" "$CI_COMMIT_REF_NAME" "$CI_COMMIT_SHA" "$ccm" "$cfs" 1
         exit 1
+      else
+        echo "Maven deploy succeeded."
+        echo "scp $ENV_NAME config files to remote server[$SSH_HOST/$APPLICATION_ROOT]"
+        sshpass -p $SSH_PASS scp -r -o StrictHostKeyChecking=no ./cicd/$ENV_NAME $SSH_USER@$SSH_HOST:$APPLICATION_ROOT
+        sh ./cicd/$ENV_NAME/ci_webhook.sh "$GITLAB_USER_NAME" "$GITLAB_USER_EMAIL" "$MODULE_CODE/$MODULE_NAME" "$CI_COMMIT_REF_NAME" "$CI_COMMIT_SHA" "$ccm" "$cfs" 0
+        echo "deploy complete..."
       fi
-    - echo "scp $ENV_NAME config files to remote server[$SSH_HOST/$APPLICATION_ROOT]"
-    - sshpass -p $SSH_PASS scp -r -o StrictHostKeyChecking=no ./cicd/$ENV_NAME $SSH_USER@$SSH_HOST:$APPLICATION_ROOT
-    - echo "deploy complete..."
+
 
 trigger-job:
   stage: trigger

@@ -1,0 +1,4 @@
+#org.dows.cdc.CdcAutoConfig
+#org.dows.cdc.admin.CdcAdminAutoConfig
+#org.dows.cdc.tenant.CdcTenantAutoConfig
+#org.dows.cdc.user.CdcUserAutoConfig

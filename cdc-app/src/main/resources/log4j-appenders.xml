@@ -1,0 +1,190 @@
+<Appenders>
+    <!--*********************控制台日志***********************-->
+    <Console name="consoleAppender" target="SYSTEM_OUT">
+        <!--设置日志格式及颜色-->
+        <!--%style{%d}{Underline,black},设置时间格式，及颜色样式-->
+        <!--%style{[%t]}{Underline,FG_White},设置线程，及颜色样式-->
+        <!--%highlight{%-5level:}{FATAL=red, ERROR=red, WARN=yellow, INFO=green, DEBUG=Bright Cyan, TRACE=Bright Blue},设置日志LEVEL，及颜色样式-->
+        <!--%style{%msg(%L)}{Default},设置方法名，及颜色样式-->
+        <!--%throwable，异常 相关-->
+        <PatternLayout
+                pattern="%style{%d{ISO8601}}{Underline,black} %highlight{%-5level} [%style{%t}{bright,blue}] %style{%l{}}{Underline,FG_Cyan}:%msg%n%style{%throwable}{red}"
+                disableAnsi="false" noConsoleNoAnsi="false"/>
+    </Console>
+
+    <!--*********************文件日志***********************-->
+    <!--all级别日志-->
+    <RollingFile name="allFileAppender"
+                 fileName="${LOG_HOME}/all.log"
+                 filePattern="${LOG_HOME}/$${date:yyyy-MM}/all-%d{yyyy-MM-dd}-%i.log.gz">
+        <!--设置日志格式-->
+        <PatternLayout>
+            <pattern>%d %p %C{} [%t] %m%n</pattern>
+        </PatternLayout>
+        <Policies>
+            <!-- 设置日志文件切分参数 -->
+            <!--<OnStartupTriggeringPolicy/>-->
+            <!--设置日志基础文件大小，超过该大小就触发日志文件滚动更新-->
+            <SizeBasedTriggeringPolicy size="100 MB"/>
+            <!--设置日志文件滚动更新的时间，依赖于文件命名filePattern的设置-->
+            <TimeBasedTriggeringPolicy/>
+        </Policies>
+        <!--设置日志的文件个数上限，不设置默认为7个，超过大小后会被覆盖；依赖于filePattern中的%i-->
+        <DefaultRolloverStrategy max="100"/>
+    </RollingFile>
+
+    <!--debug级别日志更高日志注释掉了-->
+    <RollingFile name="debugFileAppender"
+                 fileName="${LOG_HOME}/debug.log"
+                 filePattern="${LOG_HOME}/$${date:yyyy-MM}/debug-%d{yyyy-MM-dd}-%i.log.gz">
+        <!--<Filters>-->
+        <!--&lt;!&ndash;过滤掉info及更高级别日志&ndash;&gt;-->
+        <!--<ThresholdFilter level="info" onMatch="DENY" onMismatch="NEUTRAL"/>-->
+        <!--</Filters>-->
+        <!--设置日志格式-->
+        <PatternLayout>
+            <pattern>%d %p %C{} [%t] %m%n</pattern>
+        </PatternLayout>
+        <Policies>
+            <!-- 设置日志文件切分参数 -->
+            <!--<OnStartupTriggeringPolicy/>-->
+            <!--设置日志基础文件大小，超过该大小就触发日志文件滚动更新-->
+            <SizeBasedTriggeringPolicy size="${POLICY_SIZE}"/>
+            <!--设置日志文件滚动更新的时间，依赖于文件命名filePattern的设置-->
+            <TimeBasedTriggeringPolicy/>
+        </Policies>
+        <!--设置日志的文件个数上限，不设置默认为7个，超过大小后会被覆盖；依赖于filePattern中的%i-->
+        <DefaultRolloverStrategy max="${ROLLOVER_MAX}"/>
+    </RollingFile>
+
+    <!--info级别日志-->
+    <RollingFile name="infoFileAppender"
+                 fileName="${LOG_HOME}/info.log"
+                 filePattern="${LOG_HOME}/$${date:yyyy-MM}/info-%d{yyyy-MM-dd}-%i.log.gz">
+        <Filters>
+            <!--过滤掉warn及更高级别日志-->
+            <ThresholdFilter level="warn" onMatch="DENY" onMismatch="NEUTRAL"/>
+        </Filters>
+        <!--设置日志格式-->
+        <PatternLayout>
+            <pattern>%d %p %C{} [%t] %m%n</pattern>
+        </PatternLayout>
+        <Policies>
+            <!-- 设置日志文件切分参数 -->
+            <!--<OnStartupTriggeringPolicy/>-->
+            <!--设置日志基础文件大小，超过该大小就触发日志文件滚动更新-->
+            <SizeBasedTriggeringPolicy size="${POLICY_SIZE}"/>
+            <!--设置日志文件滚动更新的时间，依赖于文件命名filePattern的设置-->
+            <TimeBasedTriggeringPolicy/>
+        </Policies>
+        <!--设置日志的文件个数上限，不设置默认为7个，超过大小后会被覆盖；依赖于filePattern中的%i-->
+        <DefaultRolloverStrategy max="${ROLLOVER_MAX}"/>
+    </RollingFile>
+
+    <!--warn级别日志-->
+    <RollingFile name="warnFileAppender"
+                 fileName="${LOG_HOME}/warn.log"
+                 filePattern="${LOG_HOME}/$${date:yyyy-MM}/warn-%d{yyyy-MM-dd}-%i.log.gz">
+        <Filters>
+            <!--过滤掉error及更高级别日志-->
+            <ThresholdFilter level="error" onMatch="DENY" onMismatch="NEUTRAL"/>
+        </Filters>
+        <!--设置日志格式-->
+        <PatternLayout>
+            <pattern>%d %p %C{} [%t] %m%n</pattern>
+        </PatternLayout>
+        <Policies>
+            <!-- 设置日志文件切分参数 -->
+            <!--<OnStartupTriggeringPolicy/>-->
+            <!--设置日志基础文件大小，超过该大小就触发日志文件滚动更新-->
+            <SizeBasedTriggeringPolicy size="${POLICY_SIZE}"/>
+            <!--设置日志文件滚动更新的时间，依赖于文件命名filePattern的设置-->
+            <TimeBasedTriggeringPolicy/>
+        </Policies>
+        <!--设置日志的文件个数上限，不设置默认为7个，超过大小后会被覆盖；依赖于filePattern中的%i-->
+        <DefaultRolloverStrategy max="${ROLLOVER_MAX}"/>
+    </RollingFile>
+
+    <!--error及更高级别日志-->
+    <RollingFile name="errorFileAppender"
+                 fileName="${LOG_HOME}/error.log"
+                 filePattern="${LOG_HOME}/$${date:yyyy-MM}/error-%d{yyyy-MM-dd}-%i.log.gz">
+        <!--设置日志格式-->
+        <PatternLayout>
+            <pattern>%d %p %C{} [%t] %m%n</pattern>
+        </PatternLayout>
+        <Policies>
+            <!-- 设置日志文件切分参数 -->
+            <!--<OnStartupTriggeringPolicy/>-->
+            <!--设置日志基础文件大小，超过该大小就触发日志文件滚动更新-->
+            <SizeBasedTriggeringPolicy size="${POLICY_SIZE}"/>
+            <!--设置日志文件滚动更新的时间，依赖于文件命名filePattern的设置-->
+            <TimeBasedTriggeringPolicy/>
+        </Policies>
+        <!--设置日志的文件个数上限，不设置默认为7个，超过大小后会被覆盖；依赖于filePattern中的%i-->
+        <DefaultRolloverStrategy max="${ROLLOVER_MAX}"/>
+    </RollingFile>
+
+    <!--json格式error级别日志-->
+    <RollingFile name="errorJsonAppender"
+                 fileName="${LOG_HOME}/error-json.log"
+                 filePattern="${LOG_HOME}/$${date:yyyy-MM}-error-json/error-json-%d{yyyy-MM-dd}-%i.log.gz">
+        <JSONLayout compact="true" eventEol="true" locationInfo="true"/>
+        <Policies>
+            <SizeBasedTriggeringPolicy size="${POLICY_SIZE}"/>
+            <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+        </Policies>
+    </RollingFile>
+
+</Appenders>
+        <!--<?xml version="1.0" encoding="UTF-8"?>-->
+        <!--<appenders>-->
+        <!--    <Console name="CONSOLE" target="SYSTEM_OUT">-->
+        <!--        <PatternLayout pattern="${PATTERN}" charset="${CHARSET}"/>-->
+        <!--    </Console>-->
+        <!--    <GRPCLogClientAppender name="SKYWALKING">-->
+        <!--        <PatternLayout pattern="${SKYWALKING_PATTERN}"/>-->
+        <!--    </GRPCLogClientAppender>-->
+        <!--    <RollingRandomAccessFile name="FILE-INFO"-->
+        <!--                             fileName="${LOG_HOME}/info.log"-->
+        <!--                             filePattern="${LOG_HOME}/info.%d{yyyyMMdd-HHmm}-%i.log.gz"-->
+        <!--                             immediateFlush="true">-->
+        <!--        <LevelRangeFilter minLevel="INFO" maxLevel="INFO" onMatch="ACCEPT" onMismatch="DENY"/>-->
+        <!--        <PatternLayout pattern="${PATTERN}" charset="${CHARSET}"/>-->
+        <!--        <Policies>-->
+        <!--            &lt;!&ndash;每天滚动一次&ndash;&gt;-->
+        <!--            <TimeBasedTriggeringPolicy interval="1"/>-->
+        <!--            &lt;!&ndash;或者日志达到10KB 滚动一次&ndash;&gt;-->
+        <!--            <SizeBasedTriggeringPolicy size="${MAX_FILE_SIZE}"/>-->
+        <!--        </Policies>-->
+        <!--        &lt;!&ndash;日志删除策略&ndash;&gt;-->
+        <!--        <DefaultRolloverStrategy fileIndex="nomax">-->
+        <!--            <Delete basePath="${LOG_HOME}" maxDepth="2">-->
+        <!--                <IfFileName glob="info.*.log.gz"/>-->
+        <!--                <IfLastModified age="P1D"/>-->
+        <!--            </Delete>-->
+        <!--        </DefaultRolloverStrategy>-->
+        <!--    </RollingRandomAccessFile>-->
+
+        <!--    <RollingRandomAccessFile name="FILE-ERROR"-->
+        <!--                             fileName="${LOG_HOME}/error.log"-->
+        <!--                             filePattern="${LOG_HOME}/error.%d{yyyyMMdd-HHmm}-%i.log.gz"-->
+        <!--                             immediateFlush="true">-->
+        <!--        <ThresholdFilter level="ERROR" onMatch="ACCEPT" onMismatch="DENY"/>-->
+        <!--        <PatternLayout pattern="${PATTERN}" charset="${CHARSET}"/>-->
+        <!--        <Policies>-->
+        <!--            &lt;!&ndash;每天滚动一次&ndash;&gt;-->
+        <!--            <TimeBasedTriggeringPolicy interval="1"/>-->
+        <!--            &lt;!&ndash;或者日志达到10KB 滚动一次&ndash;&gt;-->
+        <!--            <SizeBasedTriggeringPolicy size="${MAX_FILE_SIZE}"/>-->
+        <!--        </Policies>-->
+        <!--        &lt;!&ndash;日志删除策略&ndash;&gt;-->
+        <!--        <DefaultRolloverStrategy fileIndex="nomax">-->
+        <!--            <Delete basePath="${LOG_HOME}" maxDepth="2">-->
+        <!--                <IfFileName glob="error.*.log.gz"/>-->
+        <!--                <IfLastModified age="P1D"/>-->
+        <!--            </Delete>-->
+        <!--        </DefaultRolloverStrategy>-->
+        <!--    </RollingRandomAccessFile>-->
+
+        <!--</appenders>-->

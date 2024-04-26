@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--日志级别以及优先级排序: OFF > FATAL > ERROR > WARN > INFO > DEBUG > TRACE > ALL -->
+<!--Configuration后面的status，这个用于设置log4j2自身内部的信息输出，可以不设置，当设置成trace时，你会看到log4j2内部各种详细输出-->
+<!--monitorInterval：Log4j能够自动检测修改配置 文件和重新配置本身，设置间隔秒数-->
+<!--  %d{HH:mm:ss.SSS}  毫秒的时间
+       %p代表输出该条日志的等级
+       %t  当前线程名称
+       %-5level  日志级别，-5表示左对齐并且固定输出5个字符，如果不足在右边补0
+       %c{1}  类名
+       %L 输出行号
+       %msg 日志文本
+       %n 换行
+  其他常用的占位符有：
+       %F 输出所在的类文件名，如Client.java
+       %M 输出所在方法名
+       %m是输出代码指定的日志信息
+       %l  输出语句所在的行数, 包括类名、方法名、文件名、行数 (这个比较强大)  -->
+<Configuration xmlns:xi="http://www.w3.org/2001/XInclude" status="WARN" monitorInterval="180" name="XInclude">
+    <properties>
+        <property name="LOG_HOME">./logs</property>
+        <property name="PATTERN">%date{YYYY-MM-dd HH:mm:ss,SSS} %level [%thread][%file:%line] - %msg%n%throwable
+        </property>
+        <property name="POLICY_SIZE">20 MB</property>
+        <property name="ROLLOVER_MAX">10</property>
+    </properties>
+
+    <xi:include href="log4j-appenders.xml"/>
+    <xi:include href="log4j-loggers.xml"/>
+
+</Configuration>
+
+        <!--<?xml version="1.0" encoding="UTF-8"?>-->
+
+        <!--<Configuration status="WARN"   monitorInterval="5">-->
+        <!--    <Properties>-->
+        <!--        <property name="LOG_PATTERN" value="%date{yyyy-MM-dd HH:mm:ss.SSS} %-5level %logger{360} - %msg%n" />-->
+        <!--        <property name="FILE_PATH" value="./logs" />-->
+        <!--        <property name="FILE_NAME" value="iot-application" />-->
+        <!--    </Properties>-->
+
+        <!--    <Appenders>-->
+        <!--        &lt;!&ndash;控制台输出日志的格式 target:SYSTEM_OUT 或 SYSTEM_ERR===============================&ndash;&gt;-->
+        <!--        <console name="Console" target="SYSTEM_OUT">-->
+        <!--            &lt;!&ndash;PatternLayout:输出格式，不设置默认为:%m%n.&ndash;&gt;-->
+        <!--            <PatternLayout pattern="${LOG_PATTERN}"/>-->
+        <!--            &lt;!&ndash;控制台只输出level及其以上级别的信息（onMatch），其他的直接拒绝（onMismatch）&ndash;&gt;-->
+        <!--            <ThresholdFilter level="OFF" onMatch="ACCEPT" onMismatch="DENY"/>-->
+        <!--        </console>-->
+        <!--        &lt;!&ndash; ++++++++++++++++++ 配置Info ++++++++++++++++++++++++++++     &ndash;&gt;-->
+        <!--        <RollingRandomAccessFile name="RollingRAF_info" fileName="${FILE_PATH}/info.log" immediateFlush="true"-->
+        <!--                                 filePattern="${FILE_PATH}/${FILE_NAME}-INFO-%d{yyyy-MM-dd}_%i.log.gz">-->
+        <!--            <Filters>-->
+        <!--                <ThresholdFilter level="WARN" onMatch="DENY" onMismatch="ACCEPT"/>-->
+        <!--                <ThresholdFilter level="ERROR" onMatch="DENY" onMismatch="ACCEPT"/>-->
+        <!--                <ThresholdFilter level="INFO" onMatch="ACCEPT" onMismatch="DENY"/>-->
+        <!--            </Filters>-->
+        <!--            <PatternLayout pattern="${LOG_PATTERN}"/>-->
+        <!--            <Policies>-->
+        <!--                <TimeBasedTriggeringPolicy interval="10" modulate="false" />-->
+        <!--                <SizeBasedTriggeringPolicy size="100MB"/>-->
+        <!--            </Policies>-->
+        <!--            <DefaultRolloverStrategy max="24"/>-->
+        <!--        </RollingRandomAccessFile>-->
+        <!--        &lt;!&ndash; ++++++++++++++++++ 配置warn ++++++++++++++++++++++++++++     &ndash;&gt;-->
+        <!--        <RollingFile name="RollingRAF_warn" fileName="${FILE_PATH}/warn.log"-->
+        <!--                     filePattern="${FILE_PATH}/${FILE_NAME}-WARN-%d{yyyy-MM-dd}_%i.log.gz">-->
+        <!--            <Filters>-->
+        <!--                <ThresholdFilter level="ERROR" onMatch="DENY" onMismatch="NEUTRAL"/>-->
+        <!--                <ThresholdFilter level="WARN" onMatch="ACCEPT" onMismatch="DENY"/>-->
+        <!--            </Filters>-->
+        <!--            <PatternLayout pattern="${LOG_PATTERN}"/>-->
+        <!--            <Policies>-->
+        <!--                <TimeBasedTriggeringPolicy interval="1"/>-->
+        <!--                <SizeBasedTriggeringPolicy size="100MB"/>-->
+        <!--            </Policies>-->
+        <!--            <DefaultRolloverStrategy max="15"/>-->
+        <!--        </RollingFile>-->
+
+
+        <!--        &lt;!&ndash; ++++++++++++++++++ 配置高亮的error ++++++++++++++++++++++++++++     &ndash;&gt;-->
+        <!--        <RollingFile name="RollingMarkerFilter" fileName="${FILE_PATH}/MarkerError.log" filePattern="${FILE_PATH}/${FILE_NAME}-MarkerError-%d{yyyy-MM-dd}_%i.log.gz">-->
+        <!--            <MarkerFilter marker="MarkerError" onMatch="ACCEPT" onMismatch="DENY"/>-->
+        <!--            <PatternLayout pattern="${LOG_PATTERN}"/>-->
+        <!--            <Policies>-->
+        <!--                <TimeBasedTriggeringPolicy interval="1"/>-->
+        <!--                <SizeBasedTriggeringPolicy size="100MB"/>-->
+        <!--            </Policies>-->
+        <!--            <DefaultRolloverStrategy max="15"/>-->
+        <!--        </RollingFile>-->
+        <!--    </Appenders>-->
+        <!--    <Loggers>-->
+        <!--        <Logger name="org.springframework" level="info" additivity="false">-->
+        <!--            <AppenderRef ref="Console"/>-->
+        <!--        </Logger>-->
+
+        <!--        <logger name="org.mybatis" level="info" additivity="false">-->
+        <!--            <AppenderRef ref="Console"/>-->
+        <!--        </logger>-->
+        <!--        &lt;!&ndash;AsyncLogger 异步日志 &ndash;&gt;-->
+        <!--        <AsyncLogger name="asyncLoggerInfo" additivity="FALSE" level="info">-->
+        <!--            <appender-ref ref="RollingRAF_info" />-->
+        <!--        </AsyncLogger>-->
+        <!--        <AsyncLogger name="asyncLoggerWarn" additivity="FALSE" level="warn">-->
+        <!--            <appender-ref ref="RollingRAF_warn" />-->
+        <!--        </AsyncLogger>-->
+
+        <!--        <Root level="info" includeLocation="true">-->
+        <!--            <AppenderRef ref="Console"/>-->
+        <!--            <AppenderRef ref="RollingRAF_info"/>-->
+        <!--            <AppenderRef ref="RollingRAF_warn"/>-->
+        <!--            <AppenderRef ref="RollingMarkerFilter"/>-->
+        <!--        </Root>-->
+        <!--    </Loggers>-->
+
+        <!--</Configuration>-->

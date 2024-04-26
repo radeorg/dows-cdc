@@ -1,83 +1,136 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
     <parent>
         <artifactId>dows-parent</artifactId>
         <groupId>org.dows.framework</groupId>
         <version>20240120-SNAPSHOT</version>
-        <relativePath/>
     </parent>
-    <groupId>org.dows.cloud</groupId>
-    <artifactId>dows-cdc</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
-
     <dependencies>
-        <dependency>
-            <groupId>org.dows.framework</groupId>
-            <artifactId>crud-api</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-undertow</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>org.dows.framework</groupId>
-            <artifactId>framework-api</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>org.dows.framework</groupId>
-            <artifactId>sequence-api</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.dows.framework</groupId>
-            <artifactId>sequence-snowflake</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>com.mysql</groupId>
-            <artifactId>mysql-connector-j</artifactId>
-        </dependency>
-        <!-- jdbc依赖 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-jdbc</artifactId>
         </dependency>
-        <!-- 事务 -->
-        <dependency>
-            <groupId>com.baomidou</groupId>
-            <artifactId>dynamic-datasource-spring-boot-starter</artifactId>
-            <version>3.6.1</version>
-        </dependency>
-
-        <!-- 工具类包 -->
-        <dependency>
-            <groupId>org.apache.commons</groupId>
-            <artifactId>commons-lang3</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>cn.hutool</groupId>
-            <artifactId>hutool-all</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.google.guava</groupId>
-            <artifactId>guava</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>junit</groupId>
-            <artifactId>junit</artifactId>
-        </dependency>
     </dependencies>
 
-    <distributionManagement>
 
-    </distributionManagement>
+    <modelVersion>4.0.0</modelVersion>
+    <artifactId>dows-cdc</artifactId>
+    <groupId>org.dows.cloud</groupId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <properties>
+        <cdc.version>${project.version}</cdc.version>
+        <aspect.version>1.9.21</aspect.version>
+        <connector.version>8.3.0</connector.version>
+        <jdbc.version>3.2.3</jdbc.version>
+        <guava.version>31.1-jre</guava.version>
+        <baomidou.version>3.6.1</baomidou.version>
+    </properties>
+
+    <modules>
+        <module>cdc-api</module>
+        <module>cdc-app</module>
+        <module>cdc-biz</module>
+        <module>cdc-boot</module>
+        <module>cdc-config</module>
+        <module>cdc-feign</module>
+        <module>cdc-handler</module>
+        <module>cdc-pojo</module>
+        <module>cdc-repository</module>
+        <module>cdc-rest</module>
+    </modules>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <artifactId>cdc-api</artifactId>
+                <groupId>org.dows.cloud</groupId>
+                <version>${cdc.version}</version>
+            </dependency>
+
+            <dependency>
+                <artifactId>cdc-app</artifactId>
+                <groupId>org.dows.cloud</groupId>
+                <version>${cdc.version}</version>
+            </dependency>
+
+            <dependency>
+                <artifactId>cdc-biz</artifactId>
+                <groupId>org.dows.cloud</groupId>
+                <version>${cdc.version}</version>
+            </dependency>
+
+            <dependency>
+                <artifactId>cdc-boot</artifactId>
+                <groupId>org.dows.cloud</groupId>
+                <version>${cdc.version}</version>
+            </dependency>
+
+            <dependency>
+                <artifactId>cdc-config</artifactId>
+                <groupId>org.dows.cloud</groupId>
+                <version>${cdc.version}</version>
+            </dependency>
+
+            <dependency>
+                <artifactId>cdc-feign</artifactId>
+                <groupId>org.dows.cloud</groupId>
+                <version>${cdc.version}</version>
+            </dependency>
+
+            <dependency>
+                <artifactId>cdc-handler</artifactId>
+                <groupId>org.dows.cloud</groupId>
+                <version>${cdc.version}</version>
+            </dependency>
+
+            <dependency>
+                <artifactId>cdc-pojo</artifactId>
+                <groupId>org.dows.cloud</groupId>
+                <version>${cdc.version}</version>
+            </dependency>
+
+            <dependency>
+                <artifactId>cdc-repository</artifactId>
+                <groupId>org.dows.cloud</groupId>
+                <version>${cdc.version}</version>
+            </dependency>
+
+            <dependency>
+                <artifactId>cdc-rest</artifactId>
+                <groupId>org.dows.cloud</groupId>
+                <version>${cdc.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.aspectj</groupId>
+                <artifactId>aspectjweaver</artifactId>
+                <version>${aspectj.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-jdbc</artifactId>
+                <version>${jdbc.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.mysql</groupId>
+                <artifactId>mysql-connector-j</artifactId>
+                <version>${connector.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>${guava.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>dynamic-datasource-spring-boot-starter</artifactId>
+                <version>${baomidou.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
 </project>
