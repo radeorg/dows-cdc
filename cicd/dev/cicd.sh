@@ -41,9 +41,11 @@ if ! docker network ls | grep -q "$DOCKER_NETWORK"; then
     docker network create "$DOCKER_NETWORK"
 fi
 # 执行docker-compose文件
-docker-compose -f $APPLICATION_ROOT/$ENV_NAME/docker-compose.yml down
+docker-compose -f /shdy/saas/wes/dev/docker-compose.yml down
 # 检查镜像是否存在
 image_exists=$(docker images -q $REGISTRY_URL/$DOCKER_IMAGE:$TAG)
+# shellcheck disable=SC2046
+docker rmi $(docker images --filter "reference=*/$DOCKER_IMAGE" --filter "dangling=true" -q)
 # 如果镜像存在，则删除
 if [ -n "$image_exists" ]; then
     docker rmi -f $image_exists
@@ -75,7 +77,6 @@ tar -czvf \
   ci_webhook.sh \
   cd_webhook.sh \
   readme.md \
-  java.env \
   .env
 rm -rf $APPLICATION_ROOT/$ENV_NAME/$tmpDir
 echo "删除目录：rm -rf $APPLICATION_ROOT/$ENV_NAME/$tmpDir"
