@@ -4,7 +4,7 @@ import cn.hutool.core.collection.CollectionUtil;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.dows.cdc.entity.ColumnInfo;
-import org.dows.cdc.entity.JdbcTemplateContext;
+import org.dows.cdc.api.JdbcTemplateContext;
 import org.dows.cdc.mapper.BaseDao;
 import org.dows.cdc.utils.CopyUtils;
 import org.springframework.jdbc.core.JdbcTemplate;

@@ -12,7 +12,7 @@ spring:
   application:
     name: dows-cdc
   profiles:
-    include: apidoc,mybatis,mysql,cdc
+    include: apidoc,mybatis,mysql,cdc,view
     active: dev
 
 

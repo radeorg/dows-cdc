@@ -69,4 +69,7 @@ public interface BaseDao {
      */
     Boolean deletedById(String host, String tableSchema, String ids);
 
+
+
+
 }

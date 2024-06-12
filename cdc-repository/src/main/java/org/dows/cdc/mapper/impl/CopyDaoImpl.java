@@ -5,7 +5,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import org.dows.cdc.config.MysqlJdbcForCDC;
 import org.dows.cdc.entity.DomainId;
-import org.dows.cdc.entity.JdbcTemplateContext;
+import org.dows.cdc.api.JdbcTemplateContext;
 import org.dows.cdc.mapper.CopyDao;
 import org.dows.cdc.utils.CopyUtils;
 import org.springframework.jdbc.core.JdbcTemplate;

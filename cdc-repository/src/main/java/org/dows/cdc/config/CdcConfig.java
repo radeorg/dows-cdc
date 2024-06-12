@@ -3,7 +3,7 @@ package org.dows.cdc.config;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.dows.cdc.entity.HostInfo;
-import org.dows.cdc.entity.JdbcTemplateContext;
+import org.dows.cdc.api.JdbcTemplateContext;
 import org.dows.cdc.entity.TableRule;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;

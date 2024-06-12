@@ -1,4 +1,4 @@
-package org.dows.cdc.entity;
+package org.dows.cdc.api;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 

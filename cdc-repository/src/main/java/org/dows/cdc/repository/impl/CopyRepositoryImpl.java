@@ -5,6 +5,7 @@ import jakarta.annotation.Resource;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
+import org.dows.cdc.api.JdbcTemplateContext;
 import org.dows.cdc.entity.*;
 import org.dows.cdc.exception.CDCException;
 import org.dows.cdc.mapper.BaseDao;
